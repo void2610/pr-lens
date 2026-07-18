@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub PR Link Copier",
+  "version": "1.0.0",
+  "description": "PRページで diffstat 付きの Markdown リンクをコピーする",
+  "permissions": ["tabs", "activeTab", "scripting"],
+  "host_permissions": ["https://github.com/*", "https://*.githubusercontent.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "commands": {
+    "copy-pr-link": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "PRリンクをコピー"
+    }
+  }
+}
