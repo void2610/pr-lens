@@ -1,8 +1,8 @@
 (() => {
   // 再注入時の二重リスナー登録を防ぐ
-  if (window.__prLinkCopierLoaded) return;
-  window.__prLinkCopierLoaded = true;
-  console.debug("[pr-link-copier] loaded");
+  if (window.__prLensLoaded) return;
+  window.__prLensLoaded = true;
+  console.debug("[pr-lens] loaded");
 
   const parsePrUrl = () => {
     const m = location.pathname.match(/^\/([^/]+)\/([^/]+)\/pull\/(\d+)/);
@@ -132,12 +132,12 @@
     "position:fixed;z-index:99999;padding:6px 10px;background:#1f2328;color:#fff;border-radius:6px;" +
     "font-size:12px;line-height:1.5;white-space:pre;pointer-events:none;display:none;";
   const attachTooltip = (el, text) => {
-    if (el.dataset.prLinkCopierTooltip) return;
-    el.dataset.prLinkCopierTooltip = "1";
+    if (el.dataset.prLensTooltip) return;
+    el.dataset.prLensTooltip = "1";
     el.style.cursor = "help";
     el.addEventListener("mouseenter", () => {
       if (!tooltip.isConnected) document.body.appendChild(tooltip);
-      tooltip.textContent = el.dataset.prLinkCopierTitle ?? text;
+      tooltip.textContent = el.dataset.prLensTitle ?? text;
       const r = el.getBoundingClientRect();
       tooltip.style.display = "block";
       tooltip.style.left = `${Math.min(r.left, window.innerWidth - tooltip.offsetWidth - 8)}px`;
@@ -168,15 +168,15 @@
     for (const el of document.querySelectorAll("span, strong, div, a")) {
       if (el.children.length > 0 || el.closest("script, style")) continue;
       // React が元の値に描き直した場合も再適用する
-      if (el.dataset.prLinkCopierReplacement) {
-        if (el.textContent !== el.dataset.prLinkCopierReplacement) el.textContent = el.dataset.prLinkCopierReplacement;
+      if (el.dataset.prLensReplacement) {
+        if (el.textContent !== el.dataset.prLensReplacement) el.textContent = el.dataset.prLensReplacement;
         continue;
       }
       const text = el.textContent.replace(/\u00a0/g, " ").trim();
       for (const [re, replacement] of targets) {
         if (!re.test(text)) continue;
-        el.dataset.prLinkCopierReplacement = replacement;
-        el.dataset.prLinkCopierTitle = title;
+        el.dataset.prLensReplacement = replacement;
+        el.dataset.prLensTitle = title;
         el.textContent = replacement;
         matched.push(el);
         patched++;
@@ -188,7 +188,7 @@
       while (anchor && !matched.every((el) => anchor.contains(el))) anchor = anchor.parentElement;
       attachTooltip(anchor ?? matched[0], title);
     }
-    if (patched) console.debug("[pr-link-copier] diffstat", { total, stats, patched });
+    if (patched) console.debug("[pr-lens] diffstat", { total, stats, patched });
   };
 
   // Files changed で除外対象ファイルの Viewed を自動で入れる。手動解除を上書きしないよう一度処理したパスは記録する
@@ -233,7 +233,7 @@
       if (parsePrUrl())
         getCachedStats(isIgnored)
           .then(patchDiffStatDisplay)
-          .catch((e) => console.warn("[pr-link-copier] diffstat取得失敗", e));
+          .catch((e) => console.warn("[pr-lens] diffstat取得失敗", e));
     };
     refresh();
     // ファイル一覧は遅延描画・SPA遷移で増減するため監視する

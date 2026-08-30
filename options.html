@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>GitHub PR Link Copier 設定</title>
+  <title>PR Lens 設定</title>
   <style>
     body { font-family: system-ui, sans-serif; padding: 16px; width: 480px; }
     input { width: 100%; font-family: monospace; }
@@ -11,9 +11,9 @@
 </head>
 <body>
   <h3>設定ファイルの URL</h3>
-  <p>例: <code>file:///Users/you/dotfiles/gh-pr-link-copier.json</code> / raw URL。5 分ごとに再読み込みされる。<br />
+  <p>例: <code>file:///Users/you/dotfiles/pr-lens/config.json</code> / raw URL。5 分ごとに再読み込みされる。<br />
   <code>file://</code> を使う場合は拡張の詳細で「ファイルの URL へのアクセスを許可する」を ON にすること。</p>
-  <input id="url" placeholder="file:///path/to/gh-pr-link-copier.json" />
+  <input id="url" placeholder="file:///path/to/pr-lens/config.json" />
   <br /><br /><button id="save">保存して再読み込み</button> <span id="status"></span>
   <pre id="current"></pre>
   <script src="options.js"></script>

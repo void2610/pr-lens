@@ -1,6 +1,6 @@
-# gh-pr-link-copier
+# pr-lens
 
-GitHub の PR ページでショートカットを押すと、diffstat 付きの Markdown リンクをクリップボードにコピーする Chrome 拡張機能。
+GitHub の PR ページを「レンズ越しに」見る Chrome 拡張機能。docs / test / Unity アセットなど無視したいパスを設定すると、diffstat からの除外表示・Viewed の自動チェックを行い、ショートカットで diffstat 付きの Markdown リンクをコピーできる。
 
 ```
 [+99 -99] [feat: hogeを変更](https://github.com/owner/repo/pull/123)

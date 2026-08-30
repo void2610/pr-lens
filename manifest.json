@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "GitHub PR Link Copier",
+  "name": "PR Lens",
   "version": "1.0.0",
-  "description": "PRページで diffstat 付きの Markdown リンクをコピーする",
+  "description": "PR の diffstat から無視パスを除外して表示し、該当ファイルの Viewed を自動チェック、diffstat 付き Markdown リンクをコピーする",
   "permissions": [
     "tabs",
     "activeTab",

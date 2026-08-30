@@ -40,19 +40,19 @@ chrome.runtime.onStartup.addListener(reloadConfig);
 chrome.alarms.onAlarm.addListener((a) => a.name === "reload-config" && reloadConfig());
 
 chrome.commands.onCommand.addListener(async (command) => {
-  console.log("[pr-link-copier] command:", command);
+  console.log("[pr-lens] command:", command);
   if (command !== "copy-pr-link") return;
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  console.log("[pr-link-copier] tab:", tab?.id, tab?.url);
+  console.log("[pr-lens] tab:", tab?.id, tab?.url);
   if (!tab?.id || !/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+/.test(tab.url ?? "")) {
-    console.warn("[pr-link-copier] PRページではないため中断");
+    console.warn("[pr-lens] PRページではないため中断");
     return;
   }
   try {
     await chrome.tabs.sendMessage(tab.id, { type: "copy-pr-link" });
   } catch (e) {
     // SPA遷移直後などcontent script不在の場合は注入してから再送する
-    console.log("[pr-link-copier] sendMessage失敗、注入して再試行:", e.message);
+    console.log("[pr-lens] sendMessage失敗、注入して再試行:", e.message);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["ignore.js", "content.js"] });
     await chrome.tabs.sendMessage(tab.id, { type: "copy-pr-link" });
   }
