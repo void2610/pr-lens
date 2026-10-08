@@ -193,6 +193,7 @@
 
   // Files changed で除外対象ファイルの Viewed を自動で入れる。手動解除を上書きしないよう一度処理したパスは記録する
   const autoViewed = new Set();
+  const lastClickedAt = new Map();
   const markIgnoredFilesViewed = (isIgnored) => {
     // 旧UI は /files、新UI (React) は /changes
     if (!/\/pull\/\d+\/(files|changes)/.test(location.pathname)) return;
@@ -214,8 +215,12 @@
       if (!raw) continue;
       const path = raw.split("→").pop().trim();
       if (autoViewed.has(path) || !isIgnored(path)) continue;
-      autoViewed.add(path);
-      if (toggle.getAttribute("aria-pressed") !== "true") toggle.click();
+      // hydration 前のクリックは無視されるため、押下を確認できてから処理済みにする
+      if (toggle.getAttribute("aria-pressed") === "true") autoViewed.add(path);
+      else if (Date.now() - (lastClickedAt.get(path) ?? 0) > 1000) {
+        lastClickedAt.set(path, Date.now());
+        toggle.click();
+      }
     }
   };
 
