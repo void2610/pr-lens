@@ -29,15 +29,20 @@
     if (!text) return null;
     const stats = { additions: 0, deletions: 0, ignoredAdditions: 0, ignoredDeletions: 0 };
     let skip = false;
+    let inHunk = false;
     for (const line of text.split("\n")) {
       // "diff --git a/x b/x" を境界とし、新パス (b/) が除外対象ならそのファイル分は ignored 側に積む
       const header = line.match(/^diff --git a\/.* b\/(.+)$/);
       if (header) {
         skip = isIgnored(header[1]);
+        inHunk = false;
         continue;
       }
-      if (line.startsWith("+") && !line.startsWith("+++")) stats[skip ? "ignoredAdditions" : "additions"]++;
-      else if (line.startsWith("-") && !line.startsWith("---")) stats[skip ? "ignoredDeletions" : "deletions"]++;
+      // "---"/"+++" はファイルヘッダに限らず、削除・追加された "--"/"++" 始まりの本文行 (Markdown の水平線等) でもあるため、hunk 内かで判定する
+      if (line.startsWith("@@")) inHunk = true;
+      if (!inHunk) continue;
+      if (line.startsWith("+")) stats[skip ? "ignoredAdditions" : "additions"]++;
+      else if (line.startsWith("-")) stats[skip ? "ignoredDeletions" : "deletions"]++;
     }
     return stats;
   };
